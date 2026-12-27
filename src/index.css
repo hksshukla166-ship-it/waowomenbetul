@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  --color-pure-white: #FFFFFF;
+  --color-cream: #FAF8F5;
+  --color-beige: #E9DED2;
+  --color-primary-brown: #795548;
+  --color-dark-brown: #3E2723;
+  --color-chocolate: #4A3028;
+  --color-gold: #C6A477;
+  --color-ink: #29231F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #29231F;
+    background-color: #FFFFFF;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth fade-in without hiding initial DOM content */
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-reveal {
+  animation: softReveal 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-reveal {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
